@@ -1,0 +1,50 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32F103C8: Debug (ST-LINK)",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "STM32: Build Debug",
+            "program": "${workspaceFolder}/build/Debug/Quadruped_Robot_HAL.elf",
+            "deviceName": "STM32F103C8",
+            "deviceCore": "Cortex-M3",
+            "deviceTrustzone": "TZ-disabled",
+            "serverExe": "ST-LINK_gdbserver.exe",
+            "serverInterface": "SWD",
+            "serverInterfaceFrequency": "Auto",
+            "serverReset": "Connect under reset",
+            "serverSemihosting": {
+                "enabled": false
+            },
+            "serverRtos": {
+                "enabled": false
+            },
+            "liveWatch": {
+                "enabled": true
+            },
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/Quadruped_Robot_HAL.elf",
+                    "symbolFileName": "${workspaceFolder}/build/Debug/Quadruped_Robot_HAL.elf"
+                }
+            ]
+        },
+        {
+            "type": "cortex-debug",
+            "request": "launch",
+            "name": "Cortex-Debug: ST-LINK (SWD)",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/Quadruped_Robot_HAL.elf",
+            "servertype": "stlink",
+            "device": "STM32F103C8",
+            "interface": "swd",
+            "runToEntryPoint": "main",
+            "svdFile": "D:/STM32/STM32CubeCLT/STM32CubeCLT_1.23.0/STMicroelectronics_CMSIS_SVD/STM32F103.svd",
+            "preLaunchTask": "STM32: Build Debug"
+        }
+    ]
+}
